@@ -1,0 +1,49 @@
+:root { --gold: #c5a059; --dark: #0a0a0a; --soft-dark: #121212; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--dark); color: #fff; font-family: 'Montserrat', sans-serif; line-height: 1.6; overflow-x: hidden; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar { position: fixed; top: 0; width: 100%; height: 80px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); display: flex; align-items: center; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.logo { font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; }
+.logo span { color: var(--gold); }
+.nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+.nav-links a { text-decoration: none; color: #fff; font-size: 11px; letter-spacing: 1px; transition: 0.3s; }
+.admin-trigger { background: none; border: none; color: #444; cursor: pointer; font-size: 18px; }
+
+/* Hero */
+.hero { height: 80vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1616489953149-80497ec18b32?auto=format&fit=crop&w=1920'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; margin-top: 80px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.2; margin-bottom: 10px; }
+.btn-gold { padding: 15px 40px; background: var(--gold); color: #fff; text-decoration: none; border-radius: 50px; display: inline-block; font-weight: 600; margin-top: 20px; transition: 0.3s; }
+
+/* Portfolio Grid (Düzeltildi) */
+.portfolio { padding: 80px 0; }
+.filter-buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 20px; border: 1px solid var(--gold); background: none; color: var(--gold); cursor: pointer; transition: 0.3s; }
+.filter-btn.active { background: var(--gold); color: #fff; }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
+.portfolio-item { position: relative; border-radius: 12px; overflow: hidden; background: var(--soft-dark); border: 1px solid rgba(255,255,255,0.05); }
+.portfolio-item img, .portfolio-item video { width: 100%; height: 450px; object-fit: cover; display: block; }
+
+/* İletişim (Falso Düzelten Bölüm) */
+.contact { padding: 100px 0; }
+.contact-wrapper { display: flex; justify-content: space-between; align-items: center; background: var(--soft-dark); padding: 50px; border-radius: 20px; border: 1px solid rgba(197,160,89,0.2); }
+.contact-link { text-decoration: none; color: #fff; font-size: 1.8rem; font-weight: 600; display: block; margin-bottom: 10px; }
+.wp-link { color: #25D366; }
+.instagram-btn { display: inline-block; padding: 15px 30px; background: #E1306C; color: #fff; text-decoration: none; border-radius: 50px; font-weight: 600; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); overflow-y: auto; }
+.modal-content { background: var(--soft-dark); margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 15px; border: 1px solid var(--gold); color: #fff; }
+.btn-gold-panel { width: 100%; padding: 12px; background: var(--gold); color: #fff; border: none; cursor: pointer; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; background: #222; border: 1px solid #333; color: #fff; border-radius: 8px; }
+
+@media (max-width: 768px) {
+    .contact-wrapper { flex-direction: column; text-align: center; gap: 30px; }
+    .hero h1 { font-size: 2.5rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+}
