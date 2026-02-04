@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deco Vera | Van Modern Tasarım</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">DECO<span>VERA</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">Vizyonumuz</a></li>
+                <li><a href="#portfolio">Koleksiyon</a></li>
+                <li><a href="#contact">İletişim</a></li>
+                <li><button onclick="toggleAdminModal()" class="admin-trigger"><i class="fas fa-fingerprint"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Mekanlara Ruh, <br>Duvarlara Sanat.</h1>
+            <p>Van'ın en özel çıtalama ve mobilya tasarımları.</p>
+            <a href="#portfolio" class="btn-gold">Keşfet</a>
+        </div>
+    </section>
+
+    <section id="about" class="about container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left;">Vizyonumuz</h2>
+                <p class="long-paragraph">"Deco Vera olarak biz, yaşam alanlarınızın yalnızca dört duvardan ibaret olmadığına, her bir mekanın kendine has bir ruhu ve karakteri olması gerektiğine inanıyoruz. Van’ın estetik mimarisine modern ve lüks bir soluk getirme vizyonuyla çıktığımız bu yolda; titiz el işçiliğini, yüksek kaliteli malzemelerle ve zamansız tasarım anlayışıyla birleştiriyoruz. Duvar çıtalama sanatından kişiye özel mobilya çözümlerine, şık dresuar tasarımlarından fonksiyonel kahve köşelerine kadar sunduğumuz her hizmette, evlerinize prestij ve zarafet katmayı amaçlıyoruz. Geleneksel ustalığı çağdaş dekorasyon trendleriyle harmanlayarak, sadece mekanları değil, yaşam standartlarınızı da dönüştürüyoruz. Sizin hayalleriniz ve bizim sanatsal dokunuşlarımızla, her köşesi ilham veren, huzurlu ve asil yaşam alanları inşa etmekten gurur duyuyoruz."</p>
+          
+    </section>
+
+    <section id="portfolio" class="portfolio container">
+        <h2 class="section-title">Koleksiyonumuz</h2>
+        <div class="filter-buttons" id="dynamic-filters"></div>
+        <div class="portfolio-grid" id="main-gallery"></div>
+    </section>
+
+    <section id="contact" class="contact container">
+        <h2 class="section-title">Bize Ulaşın</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Deco Vera İletişim</h3>
+                <p><a href="tel:+905446780862" class="contact-link">0544 678 08 62</a></p>
+                <p><a href="https://wa.me/905446780862" target="_blank" class="contact-link">WhatsApp Hattı</a></p>
+                <p>Van, Türkiye</p>
+            </div>
+            <div class="social-box"><a href="https://instagram.com/deco.veraa" target="_blank" class="instagram-btn">Instagram'da Takip Et</a></div>
+        </div>
+    </section>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close" onclick="toggleAdminModal()">&times;</span>
+            <div id="loginSection">
+                <h3>Yönetici Girişi</h3>
+                <input type="password" id="adminPass" placeholder="Şifre (1234)">
+                <button class="btn-gold-panel" onclick="adminLogin()">Sisteme Gir</button>
+            </div>
+            <div id="adminPanel" style="display:none;">
+                <input type="file" id="fileInput" accept="image/*,video/*">
+                <input type="text" id="projTitle" placeholder="Proje Başlığı">
+                <textarea id="projDesc" placeholder="Açıklama..."></textarea>
+                <select id="projCatSelect"></select>
+                <button id="uploadBtn" class="btn-gold-panel" onclick="uploadToCloud()">Yayına Al</button>
+                <div id="manageList" class="scroll-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
